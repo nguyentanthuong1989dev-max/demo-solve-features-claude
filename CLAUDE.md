@@ -38,14 +38,13 @@ structure, naming, and style for every new feature.
 `/plan-feature`** to create `features/<feature>/plan.md`, and is **not** used during
 implementation.
 
-## Conventions
+## Conventions (cross-cutting)
 
-- Business rules belong in the **service** layer only (not router, not repository).
-- DB access goes through a **repository** class; services never touch the DB session
-  directly.
 - Raise domain errors `ResourceNotFoundError` (→ 404) or `BusinessRuleError` (→ 400)
   from `app/common/exceptions.py`.
-- DTOs are Pydantic models in `schemas.py`; response models use
-  `model_config = ConfigDict(from_attributes=True)` and `.model_validate(entity)`.
 - Use snake_case for fields and JSON.
 - Run tests with `.venv/bin/python -m pytest -q`.
+
+Layer-specific conventions live in `.claude/rules/` and **auto-apply** when that layer's
+files are edited (see `.claude/rules/<layer>.md`). New lessons learned from review are
+added there via `/capture-learning`.
