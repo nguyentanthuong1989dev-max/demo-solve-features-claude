@@ -20,8 +20,8 @@ Per feature, files live under `app/<feature>/`:
 | REST (endpoints) | `app/<feature>/router.py` + registered in `app/main.py` |
 | Integration tests | `tests/test_<feature>_integration.py` |
 
-The **`product` feature (`app/product/`) is the REFERENCE implementation.** Mirror its
-structure, naming, and style for every new feature.
+The **`product` feature (`app/product/`) is the existing, fully-implemented example.**
+Mirror its structure, naming, and style for every new feature.
 
 ## Golden rules for implementation
 

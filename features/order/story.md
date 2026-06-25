@@ -1,7 +1,6 @@
 # Feature: Place an Order
 
-> Status: **Not implemented** — this is the target feature for the segmented
-> layer-by-layer workflow experiment. See `../../../../docs/problem-1-solution-plan.md`.
+> Status: **Not implemented.**
 
 ## User story
 
@@ -55,9 +54,3 @@
   time), and `total` (`unit_price * quantity`).
 - Reuse the existing `Product` model/repository; do not duplicate product logic.
 - Out of scope: cancelling orders, multi-line orders, payments.
-
-## Why this feature for the experiment
-
-It touches **all four layers** (repository → service → rest → integration test),
-**depends on the existing `Product` code**, and has **real business rules** — so it
-exercises every per-layer command in the workflow rather than trivial CRUD.

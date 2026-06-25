@@ -1,10 +1,8 @@
-# inventory-service (demo)
+# inventory-service
 
-A small but realistic **FastAPI** service used to experiment with the
-**segmented, layer-by-layer AI workflow** (see `../../docs/problem-1-solution-plan.md`).
+A small **FastAPI** service for managing product inventory and orders.
 
-It keeps the same **layered architecture** the team uses on real projects, so the
-workflow we practice here transfers directly:
+Built with a clean **layered architecture**:
 
 - **Python 3.9+ / FastAPI / SQLAlchemy 2 / Pydantic 2**
 - Layers: **REST router → Service (business rules) → Repository (DB access) → model**
@@ -21,7 +19,7 @@ app/
 ├── database.py             # engine, session, Base, get_db dependency
 ├── common/
 │   └── exceptions.py       # ResourceNotFoundError (404), BusinessRuleError (400)
-└── product/                # REFERENCE FEATURE (fully implemented)
+└── product/                # product feature
     ├── router.py           # REST layer
     ├── service.py          # Service layer (business rules)
     ├── repository.py       # Repository layer (DB access)
@@ -33,12 +31,11 @@ tests/
 └── test_product_integration.py
 ```
 
-The `product` package is a **complete reference feature** — use it as the pattern the
-AI should imitate when building new features.
+The `product` package is a complete, working feature implemented across all layers.
 
 ---
 
-## Reference feature: Product
+## Product feature
 
 | Method | Endpoint | Description |
 |--------|----------|-------------|
@@ -54,7 +51,7 @@ Business rules live in `ProductService` — not in the router or repository.
 ## Setup
 
 ```bash
-cd demo/inventory-service
+cd inventory-service
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
@@ -90,5 +87,4 @@ pytest -q        # no Docker needed; uses in-memory SQLite
 Feature specs / user stories live in [`features/`](./features):
 
 - [`features/order/story.md`](./features/order/story.md) — **Place an Order** (not yet
-  implemented; the target for the layer-by-layer workflow experiment). Its generated
-  plan lives alongside it at `features/order/plan.md`.
+  implemented).
